@@ -1,0 +1,632 @@
+/* ============================================================
+   GameAtlas — 响应式适配
+   断点：1200 / 1080 / 960 / 860 / 720 / 560
+   ============================================================ */
+
+@media (max-width: 1200px) {
+  .container {
+    width: calc(100% - 48px);
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) 312px;
+    gap: 40px;
+    width: calc(100% - 48px);
+  }
+
+  .footer-grid {
+    gap: 36px;
+  }
+}
+
+/* ---------- 平板横屏 ---------- */
+@media (max-width: 1080px) {
+  .hero {
+    min-height: auto;
+    padding: calc(var(--header-h) + 84px) 0 130px;
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-aside {
+    display: none;
+  }
+
+  .hero-desc {
+    max-width: 640px;
+  }
+
+  .content-side {
+    position: static;
+  }
+
+  .content-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-side {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .board-grid {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .method-grid {
+    gap: 36px;
+  }
+}
+
+/* ---------- 平板竖屏：导航折叠 ---------- */
+@media (max-width: 960px) {
+  :root {
+    --header-h: 66px;
+  }
+
+  .nav-toggle {
+    display: grid;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 14px 24px 24px;
+    background: #080c16;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.6);
+    margin-left: 0;
+    z-index: 95;
+  }
+
+  .site-header.nav-open .main-nav {
+    display: flex;
+  }
+
+  .main-nav a {
+    padding: 13px 12px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .main-nav a.is-active {
+    background: rgba(60, 224, 255, 0.08);
+  }
+
+  .main-nav a.is-active::after {
+    display: none;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .stats-band {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .value-grid,
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-grid {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .stat-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .champion {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .method-grid,
+  .board-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .auth-visual {
+    padding: 34px 36px;
+  }
+}
+
+/* ---------- 大屏手机 ---------- */
+@media (max-width: 860px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .hero-inner {
+    width: calc(100% - 40px);
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 10vw, 60px);
+  }
+
+  .hero-facts {
+    gap: 26px;
+  }
+
+  .hero-fact b {
+    font-size: 22px;
+  }
+
+  .hero-dots {
+    gap: 10px;
+  }
+
+  .hero-dot span {
+    display: none;
+  }
+
+  .hero-dot i {
+    width: 46px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* 榜单表格 → 双行卡片 */
+  .rank-row {
+    grid-template-columns: 34px 58px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num thumb name link"
+      "num thumb value link";
+    gap: 4px 14px;
+    padding: 14px 16px;
+  }
+
+  .rank-row.rank-head {
+    display: none;
+  }
+
+  .rank-num {
+    grid-area: num;
+    font-size: 19px;
+    align-self: center;
+  }
+
+  .rank-thumb {
+    grid-area: thumb;
+    width: 58px;
+    height: 74px;
+    align-self: center;
+  }
+
+  .rank-name {
+    grid-area: name;
+    align-self: end;
+  }
+
+  .rank-name strong {
+    font-size: 14.5px;
+  }
+
+  .rank-score {
+    display: none;
+  }
+
+  .rank-value {
+    grid-area: value;
+    align-self: start;
+    font-size: 13.5px;
+  }
+
+  .rank-value small {
+    display: none;
+  }
+
+  .rank-link {
+    grid-area: link;
+    align-self: center;
+  }
+
+  /* 速览榜 */
+  .top-item {
+    grid-template-columns: 34px 50px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num img name value";
+    gap: 12px;
+    padding: 13px 16px;
+  }
+
+  .top-num {
+    grid-area: num;
+    font-size: 19px;
+  }
+
+  .top-item > img {
+    grid-area: img;
+    width: 46px;
+    height: 60px;
+  }
+
+  .top-name {
+    grid-area: name;
+  }
+
+  .top-score {
+    display: none;
+  }
+
+  .top-value {
+    grid-area: value;
+    font-size: 13px;
+  }
+
+  .top-list,
+  .rank-table {
+    border-radius: 16px;
+  }
+
+  .champion {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px;
+  }
+
+  .champion-cover {
+    max-width: 260px;
+  }
+
+  .champion-stats {
+    gap: 22px;
+  }
+
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-cover {
+    max-width: 300px;
+  }
+
+  .detail-score {
+    margin-left: 0;
+  }
+
+  .cta-band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 32px;
+  }
+
+  .board-grid {
+    gap: 32px;
+  }
+
+  .auth-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .auth-main {
+    padding: 110px 24px 60px;
+    align-items: center;
+  }
+
+  .auth-toplink {
+    top: 30px;
+  }
+}
+
+/* ---------- 手机 ---------- */
+@media (max-width: 720px) {
+  body {
+    font-size: 15px;
+  }
+
+  .site-header .brand-text small {
+    display: none;
+  }
+
+  /* 窄屏隐藏“注册”按钮，保留“登录”入口（登录页内可继续注册） */
+  .header-actions .btn-primary {
+    display: none;
+  }
+
+  .header-actions .auth-slot .btn-ghost {
+    height: 34px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+
+  .header-actions .auth-slot .user-chip {
+    max-width: 150px;
+    overflow: hidden;
+  }
+
+  /* 已登录时隐藏品牌文字，把宽度让给账号区，避免顶栏溢出 */
+  .site-header.has-user .brand-text {
+    display: none;
+  }
+
+  .section {
+    padding: 58px 0;
+  }
+
+  .hero {
+    padding: calc(var(--header-h) + 56px) 0 120px;
+  }
+
+  .hero-title {
+    font-size: clamp(36px, 11vw, 48px);
+  }
+
+  .hero-title .hero-title-cn {
+    font-size: 0.34em;
+  }
+
+  .hero-desc {
+    font-size: 14.5px;
+  }
+
+  .hero-cta .btn {
+    height: 48px;
+    padding: 0 20px;
+  }
+
+  .hero-controls {
+    bottom: 30px;
+  }
+
+  .cols-3,
+  .value-grid,
+  .team-grid,
+  .content-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .list-toolbar {
+    align-items: stretch;
+  }
+
+  .list-search input {
+    width: 100%;
+  }
+
+  .list-search {
+    width: 100%;
+  }
+
+  .stat-tiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .comment-form .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-title {
+    font-size: clamp(30px, 8vw, 38px);
+  }
+
+  .page-stats {
+    gap: 24px;
+  }
+
+  .cta-band {
+    padding: 34px 24px;
+  }
+
+  .cta-band::after {
+    display: none;
+  }
+
+  .form-card,
+  .weight-card {
+    padding: 22px;
+  }
+
+  .lightbox {
+    padding: 18px;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 22px;
+    transform: none;
+  }
+
+  .lightbox-nav.prev {
+    left: calc(50% - 58px);
+  }
+
+  .lightbox-nav.next {
+    right: calc(50% - 58px);
+  }
+
+  .to-top {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast {
+    bottom: 18px;
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+
+  .search-overlay {
+    padding: 9vh 16px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-text strong {
+    font-size: 14.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .stats-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .band-cell {
+    padding: 22px 20px;
+  }
+
+  .band-cell b {
+    font-size: 30px;
+  }
+
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .champion-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .champion-cover {
+    max-width: 100%;
+  }
+
+  .detail-cover {
+    max-width: 100%;
+  }
+
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-col:last-child {
+    grid-column: auto;
+  }
+
+  .stat-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-arrow {
+    display: none;
+  }
+
+  .filter-btn {
+    height: 32px;
+    padding: 0 12px;
+  }
+
+  .rank-row {
+    grid-template-columns: 28px 52px minmax(0, 1fr);
+    grid-template-areas:
+      "num thumb name"
+      "num thumb value";
+  }
+
+  .rank-thumb {
+    width: 52px;
+    height: 68px;
+  }
+
+  .rank-link {
+    display: none;
+  }
+
+  .comment-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .comment-item .avatar {
+    display: none;
+  }
+}
+
+/* ---------- 超窄屏（320px 级别） ---------- */
+@media (max-width: 350px) {
+  .brand-text strong {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+
+  .header-actions .auth-slot .btn-ghost {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .site-header.has-user .header-actions .icon-btn {
+    display: none;
+  }
+}
