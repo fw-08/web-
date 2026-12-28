@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全球销量总榜 · GameAtlas 全球游戏排行</title>
+  <meta name="description" content="以买断制累计销量为核心指标，统计主机与 PC 平台历史上最畅销的作品。榜单强调的是长期积累的市场影响力，也是理解游戏工业规模最直接的一把尺子。">
+  <meta name="author" content="Web 程序设计课程设计">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand " href="index.html" aria-label="GameAtlas 全球游戏排行 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradA)"/>
+            <defs><linearGradient id="brandGradA" x1="9" y1="5" x2="19" y2="19">
+              <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient></defs></svg>
+        </span>
+        <span class="brand-text"><strong>GAMEATLAS</strong><small>全球游戏排行</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a href="index.html">首页</a><a href="list1.html" class="is-active" aria-current="page">销量总榜</a><a href="list2.html">年度热度榜</a><a href="list3.html">独立游戏榜</a><a href="forum.html">玩家论坛</a><a href="about.html">关于我们</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" type="button" aria-label="打开站内搜索" aria-expanded="false" aria-controls="searchOverlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button>
+        <span class="auth-slot" id="authSlot">
+          <a class="btn btn-ghost btn-sm" href="login.html">登录</a>
+          <a class="btn btn-primary btn-sm" href="register.html">注册</a>
+        </span>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <img class="page-hero-art" src="img/posters/mc-hero.jpg" alt="">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a><span class="sep">/</span><span class="current">全球销量总榜</span>
+        </nav>
+        <p class="eyebrow">ALL-TIME BEST SELLERS</p>
+        <h1 class="page-title">全球销量总榜 <span class="text-grad">TOP 16</span></h1>
+        <p class="page-sub">以买断制累计销量为核心指标，统计主机与 PC 平台历史上最畅销的作品。榜单强调的是长期积累的市场影响力，也是理解游戏工业规模最直接的一把尺子。</p>
+        <div class="page-stats">
+          <div><b>16</b><span>收录作品</span></div><div><b>2026-03-10</b><span>数据更新</span></div><div><b>买断制</b><span>统计口径</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" id="rankingWrap" data-list="sales">
+      <div class="container">
+        <div class="list-toolbar">
+          <div class="filter-group" role="group" aria-label="按平台筛选">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">全部平台</button><button class="filter-btn" type="button" data-filter="pc" aria-pressed="false">PC</button><button class="filter-btn" type="button" data-filter="ps" aria-pressed="false">PlayStation</button><button class="filter-btn" type="button" data-filter="xbox" aria-pressed="false">Xbox</button><button class="filter-btn" type="button" data-filter="nintendo" aria-pressed="false">Nintendo</button><button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">移动端</button>
+          </div>
+          <div class="list-actions">
+            <label class="sort-field" for="listSort"><span>排序</span>
+              <select id="listSort">
+                <option value="rank">按榜单排名</option>
+                <option value="score">按媒体评分</option>
+              </select>
+            </label>
+            <div class="list-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              <label for="listSearch" class="sr-only" style="position:absolute;left:-9999px;">在榜单中搜索</label>
+              <input type="search" id="listSearch" placeholder="在榜单中搜索游戏" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <p class="list-count" id="listCount">共 <b>16</b> 款收录作品</p>
+
+        <article class="champion" data-reveal data-platforms="mobile nintendo pc ps xbox"
+          data-keywords="我的世界 Minecraft Mojang Studios 沙盒建造 minecraft 我的世界 mc mojang">
+          <div class="champion-cover">
+            <img src="img/posters/mc-cover.jpg" alt="我的世界 封面">
+            <span class="champion-crown">NO.1 · 榜单冠军</span>
+          </div>
+          <div class="champion-body">
+            <span class="chip chip--gold">累计销量 3.0 亿份</span>
+            <h2>我的世界</h2>
+            <p class="champion-en">Minecraft · Mojang Studios</p>
+            <p class="champion-desc">一款把“自由”做到极致的沙盒游戏：从一间木屋到一座城市，玩家用方块搭建属于自己的世界。</p>
+            <div class="champion-stats">
+              <div><b>93</b><span>媒体均分</span></div>
+              <div><b>3.0 亿份</b><span>累计销量</span></div>
+              <div><b>2011</b><span>首次发售</span></div>
+            </div>
+            <p class="champion-desc" style="font-size:12.5px;color:var(--dim);margin-top:14px;">收录平台：PC / PS5 / Xbox Series X|S / Switch / 移动端</p>
+            <div class="champion-actions">
+              <a class="btn btn-primary" href="detail1.html">查看冠军深度解析 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a class="btn btn-ghost" href="#rankingList">浏览完整榜单</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="rank-table" id="rankingList">
+          <div class="rank-row rank-head" aria-hidden="true">
+            <span>排名</span><span>封面</span><span>游戏 / 厂商</span><span>媒体评分</span><span>榜单数据</span><span style="text-align:right;">链接</span>
+          </div>
+          <article class="rank-row" data-rank="1" data-score="93"
+            data-platforms="mobile nintendo pc ps xbox"
+            data-keywords="我的世界 Minecraft Mojang Studios 沙盒建造 minecraft 我的世界 mc mojang">
+            <span class="rank-num is-1">01</span>
+            <a class="rank-thumb" href="detail1.html" aria-label="查看 我的世界 详情">
+              <img src="img/posters/mc-cover.jpg" alt="我的世界 封面" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>我的世界</strong>
+              <span>Mojang Studios · 沙盒建造 · 2011</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:93%"></i></span>
+              <small>媒体均分 93</small>
+            </div>
+            <div class="rank-value">3.0 亿份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail1.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article><article class="rank-row" data-rank="2" data-score="97"
+            data-platforms="pc ps xbox"
+            data-keywords="侠盗猎车手 V Grand Theft Auto V Rockstar North 开放世界动作 gta gta5 侠盗猎车手 rockstar 洛圣都">
+            <span class="rank-num is-2">02</span>
+            <a class="rank-thumb" href="detail2.html" aria-label="查看 侠盗猎车手 V 详情">
+              <img src="img/posters/gta5-cover.jpg" alt="侠盗猎车手 V 封面" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>侠盗猎车手 V</strong>
+              <span>Rockstar North · 开放世界动作 · 2013</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:97%"></i></span>
+              <small>媒体均分 97</small>
+            </div>
+            <div class="rank-value">2.15 亿份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail2.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article><article class="rank-row" data-rank="3" data-score="76"
+            data-platforms="nintendo"
+            data-keywords="Wii 运动 Wii Sports Nintendo EAD 体感运动 wii wii sports 任天堂 体感">
+            <span class="rank-num is-3">03</span>
+            <a class="rank-thumb" href="detail3.html" aria-label="查看 Wii 运动 详情">
+              <img src="img/posters/wii-cover.jpg" alt="Wii 运动 封面" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>Wii 运动</strong>
+              <span>Nintendo EAD · 体感运动 · 2006</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:76%"></i></span>
+              <small>媒体均分 76</small>
+            </div>
+            <div class="rank-value">8290 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail3.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article><article class="rank-row" data-rank="4" data-score="86"
+            data-platforms="mobile pc ps xbox"
+            data-keywords="绝地求生 PUBG: BATTLEGROUNDS Krafton 战术竞技 pubg 绝地求生 吃鸡 krafton">
+            <span class="rank-num">04</span>
+            <a class="rank-thumb" href="detail4.html" aria-label="查看 绝地求生 详情">
+              <img src="img/posters/pubg-cover.jpg" alt="绝地求生 封面" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>绝地求生</strong>
+              <span>Krafton · 战术竞技 · 2017</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:86%"></i></span>
+              <small>媒体均分 86</small>
+            </div>
+            <div class="rank-value">7500 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail4.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article><article class="rank-row" data-rank="5" data-score="97"
+            data-platforms="pc ps xbox"
+            data-keywords="荒野大镖客：救赎 2 Red Dead Redemption 2 Rockstar Studios 西部开放世界 rdr2 荒野大镖客 red dead rockstar">
+            <span class="rank-num">05</span>
+            <a class="rank-thumb" href="detail5.html" aria-label="查看 荒野大镖客：救赎 2 详情">
+              <img src="img/posters/rdr2-cover.jpg" alt="荒野大镖客：救赎 2 封面" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>荒野大镖客：救赎 2</strong>
+              <span>Rockstar Studios · 西部开放世界 · 2018</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:97%"></i></span>
+              <small>媒体均分 97</small>
+            </div>
+            <div class="rank-value">6700 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail5.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article><article class="rank-row" data-rank="6" data-score="92"
+            data-platforms="nintendo"
+            data-keywords="马力欧卡丁车 8 豪华版 Mario Kart 8 Deluxe Nintendo EPD 竞速 mk8 马力欧卡丁车 mario kart 马车8 任天堂">
+            <span class="rank-num">06</span>
+            <a class="rank-thumb" href="detail6.html" aria-label="查看 马力欧卡丁车 8 豪华版 详情">
+              <img src="img/posters/mk8-cover.jpg" alt="马力欧卡丁车 8 豪华版 封面" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>马力欧卡丁车 8 豪华版</strong>
+              <span>Nintendo EPD · 竞速 · 2017</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:92%"></i></span>
+              <small>媒体均分 92</small>
+            </div>
+            <div class="rank-value">6427 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail6.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article><article class="rank-row" data-rank="7" data-score="83"
+            data-platforms="mobile nintendo pc ps xbox"
+            data-keywords="泰拉瑞亚 Terraria Re-Logic 2D 沙盒 terraria 泰拉瑞亚 re-logic">
+            <span class="rank-num">07</span>
+            <a class="rank-thumb" href="detail7.html" aria-label="查看 泰拉瑞亚 详情">
+              <img src="img/posters/terraria-cover.jpg" alt="泰拉瑞亚 封面" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>泰拉瑞亚</strong>
+              <span>Re-Logic · 2D 沙盒 · 2011</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:83%"></i></span>
+              <small>媒体均分 83</small>
+            </div>
+            <div class="rank-value">6070 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail7.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article><article class="rank-row" data-rank="8" data-score="92"
+            data-platforms="nintendo pc ps xbox"
+            data-keywords="巫师 3：狂猎 The Witcher 3: Wild Hunt CD Projekt RED 角色扮演 witcher 巫师3 杰洛特 cdpr">
+            <span class="rank-num">08</span>
+            <a class="rank-thumb" href="detail8.html" aria-label="查看 巫师 3：狂猎 详情">
+              <img src="img/posters/tw3-cover.jpg" alt="巫师 3：狂猎 封面" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>巫师 3：狂猎</strong>
+              <span>CD Projekt RED · 角色扮演 · 2015</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:92%"></i></span>
+              <small>媒体均分 92</small>
+            </div>
+            <div class="rank-value">5000 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail8.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+<article class="rank-row" data-rank="9" data-score="90"
+            data-platforms="nintendo"
+            data-keywords="集合啦！动物森友会 Animal Crossing: New Horizons Nintendo EPD 生活模拟 animal crossing 动森 集合啦 nintendo">
+            <span class="rank-num">09</span>
+            <a class="rank-thumb" href="detail17.html" aria-label="查看 集合啦！动物森友会 详情">
+              <img src="img/posters/acnh-cover.jpg" alt="集合啦！动物森友会 海报" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>集合啦！动物森友会</strong>
+              <span>Nintendo EPD · 生活模拟 · 2020</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:90%"></i></span>
+              <small>媒体均分 90</small>
+            </div>
+            <div class="rank-value">4744 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail17.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+<article class="rank-row" data-rank="10" data-score="89"
+            data-platforms="pc nintendo mobile"
+            data-keywords="星露谷物语 Stardew Valley ConcernedApe 农场模拟 stardew valley 星露谷 concernedape">
+            <span class="rank-num">10</span>
+            <a class="rank-thumb" href="detail18.html" aria-label="查看 星露谷物语 详情">
+              <img src="img/posters/stardew-cover.jpg" alt="星露谷物语 海报" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>星露谷物语</strong>
+              <span>ConcernedApe · 农场模拟 · 2016</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:89%"></i></span>
+              <small>媒体均分 89</small>
+            </div>
+            <div class="rank-value">4100 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail18.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+<article class="rank-row" data-rank="11" data-score="97"
+            data-platforms="nintendo"
+            data-keywords="塞尔达传说：旷野之息 The Legend of Zelda: Breath of the Wild Nintendo EPD 开放世界冒险 zelda 塞尔达 旷野之息 botw nintendo">
+            <span class="rank-num">11</span>
+            <a class="rank-thumb" href="detail19.html" aria-label="查看 塞尔达传说：旷野之息 详情">
+              <img src="img/posters/botw-cover.jpg" alt="塞尔达传说：旷野之息 海报" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>塞尔达传说：旷野之息</strong>
+              <span>Nintendo EPD · 开放世界冒险 · 2017</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:97%"></i></span>
+              <small>媒体均分 97</small>
+            </div>
+            <div class="rank-value">3200 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail19.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+<article class="rank-row" data-rank="12" data-score="86"
+            data-platforms="pc ps xbox"
+            data-keywords="赛博朋克 2077 Cyberpunk 2077 CD Projekt RED 开放世界 RPG cyberpunk 赛博朋克 2077 cdpr">
+            <span class="rank-num">12</span>
+            <a class="rank-thumb" href="detail20.html" aria-label="查看 赛博朋克 2077 详情">
+              <img src="img/posters/cyberpunk-cover.jpg" alt="赛博朋克 2077 海报" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>赛博朋克 2077</strong>
+              <span>CD Projekt RED · 开放世界 RPG · 2020</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:86%"></i></span>
+              <small>媒体均分 86</small>
+            </div>
+            <div class="rank-value">3000 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail20.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+<article class="rank-row" data-rank="13" data-score="97"
+            data-platforms="nintendo"
+            data-keywords="超级马力欧 奥德赛 Super Mario Odyssey Nintendo EPD 3D 平台跳跃 mario odyssey 马力欧 奥德赛 超级马力欧 nintendo">
+            <span class="rank-num">13</span>
+            <a class="rank-thumb" href="detail21.html" aria-label="查看 超级马力欧 奥德赛 详情">
+              <img src="img/posters/odyssey-cover.jpg" alt="超级马力欧 奥德赛 海报" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>超级马力欧 奥德赛</strong>
+              <span>Nintendo EPD · 3D 平台跳跃 · 2017</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:97%"></i></span>
+              <small>媒体均分 97</small>
+            </div>
+            <div class="rank-value">2900 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail21.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+<article class="rank-row" data-rank="14" data-score="96"
+            data-platforms="pc ps xbox"
+            data-keywords="艾尔登法环 Elden Ring FromSoftware 动作 RPG elden ring 老头环 艾尔登法环 fromsoftware fs">
+            <span class="rank-num">14</span>
+            <a class="rank-thumb" href="detail22.html" aria-label="查看 艾尔登法环 详情">
+              <img src="img/posters/eldenring-cover.jpg" alt="艾尔登法环 海报" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>艾尔登法环</strong>
+              <span>FromSoftware · 动作 RPG · 2022</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:96%"></i></span>
+              <small>媒体均分 96</small>
+            </div>
+            <div class="rank-value">2860 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail22.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+<article class="rank-row" data-rank="15" data-score="90"
+            data-platforms="pc nintendo"
+            data-keywords="空洞骑士 Hollow Knight Team Cherry 银河恶魔城 hollow knight 空洞骑士 team cherry 丝之歌">
+            <span class="rank-num">15</span>
+            <a class="rank-thumb" href="detail23.html" aria-label="查看 空洞骑士 详情">
+              <img src="img/posters/hollowknight-cover.jpg" alt="空洞骑士 海报" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>空洞骑士</strong>
+              <span>Team Cherry · 银河恶魔城 · 2017</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:90%"></i></span>
+              <small>媒体均分 90</small>
+            </div>
+            <div class="rank-value">1500 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail23.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+<article class="rank-row" data-rank="16" data-score="93"
+            data-platforms="pc ps xbox nintendo"
+            data-keywords="哈迪斯 Hades Supergiant Games Roguelike 动作 hades 哈迪斯 supergiant">
+            <span class="rank-num">16</span>
+            <a class="rank-thumb" href="detail24.html" aria-label="查看 哈迪斯 详情">
+              <img src="img/posters/hades-cover.jpg" alt="哈迪斯 海报" loading="lazy">
+            </a>
+            <div class="rank-name">
+              <strong>哈迪斯</strong>
+              <span>Supergiant Games · Roguelike 动作 · 2020</span>
+            </div>
+            <div class="rank-score">
+              <span class="score-bar"><i style="width:93%"></i></span>
+              <small>媒体均分 93</small>
+            </div>
+            <div class="rank-value">800 万份<small>累计销量</small></div>
+            <a class="btn btn-quiet rank-link" href="detail24.html">详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+        </div>
+
+        <div class="list-empty" id="listEmpty" hidden>
+          <b>没有符合条件的作品</b>
+          换一个关键词，或把平台筛选切换回“全部平台”。
+        </div>
+
+        <p class="muted" style="margin-top:22px;font-size:12.5px;color:var(--dim);">
+          说明：榜单按公开数据整理，销量与在线人数为近似值；点击任意作品可进入详情页查看完整档案。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand " href="index.html" aria-label="GameAtlas 全球游戏排行 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradB)"/>
+            <defs><linearGradient id="brandGradB" x1="9" y1="5" x2="19" y2="19">
+              <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient></defs></svg>
+        </span>
+        <span class="brand-text"><strong>GAMEATLAS</strong><small>全球游戏排行</small></span>
+      </a>
+          <p>GameAtlas 是一个以公开数据为基础的全球游戏排行站点。我们把销量、热度与口碑放在同一张表里，帮助玩家快速了解一款作品在行业中的位置。</p>
+          <div class="footer-social">
+            <a href="about.html#board" aria-label="站内留言板" title="站内留言板">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            </a>
+            <a href="about.html" aria-label="关于本站" title="关于本站">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 10.5V17"/><circle cx="12" cy="7.4" r="0.9" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="about.html#faq" aria-label="常见问题" title="常见问题">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 3 6.2"/><path d="M4 20v-5h5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>浏览</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="list1.html">全球销量总榜</a></li>
+            <li><a href="list2.html">2024 年度热度榜</a></li>
+            <li><a href="list3.html">独立游戏榜</a></li>
+            <li><a href="forum.html">玩家论坛</a></li><li><a href="about.html">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>冠军档案</h4>
+          <ul>
+            <li><a href="detail1.html">Minecraft · 我的世界</a></li>
+            <li><a href="detail2.html">侠盗猎车手 V</a></li>
+            <li><a href="detail9.html">黑神话：悟空</a></li>
+            <li><a href="detail10.html">幻兽帕鲁</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>数据说明</h4>
+          <p class="footer-note">销量数据整理自发行商财报与公开报道；在线人数取自 SteamDB 公开记录；媒体均分参考 Metacritic。</p>
+          <p class="footer-note">本站为 Web 程序设计课程设计作品，仅用于学习与交流。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GameAtlas · 全球游戏排行 · 课程设计作品</span>
+        <span>游戏名称与商标归各自权利人所有 · <a href="about.html#method">榜单方法</a> · <a href="about.html#board">联系我们</a> · <a href="forum.html">玩家论坛</a> · <a href="admin.html">管理后台</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="站内搜索">
+      <form class="search-bar" role="search" onsubmit="return false;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px;">搜索游戏</label>
+        <input type="search" id="searchInput" placeholder="搜索游戏、厂商或类型，例如 Minecraft" autocomplete="off">
+        <button type="button" class="search-close" data-search-close>ESC</button>
+      </form>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="图片查看器">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+    <figure>
+      <img id="lightboxImg" src="img/posters/mc-cover.jpg" alt="游戏画面预览">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="返回顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/list.js?v=2"></script>
+  <script src="js/rankings.js?v=1"></script>
+</body>
+</html>

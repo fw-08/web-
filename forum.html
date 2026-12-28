@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GameAtlas 玩家广场：综合讨论、攻略互助、版本情报与联机招募，和同好一起聊游戏。">
+  <title>玩家广场 · 游戏社区与讨论区 · GameAtlas</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/community.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="GameAtlas 全球游戏排行 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradC)"/>
+            <defs><linearGradient id="brandGradC" x1="9" y1="5" x2="19" y2="19">
+              <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient></defs></svg>
+        </span>
+        <span class="brand-text"><strong>GAMEATLAS</strong><small>全球游戏排行</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a href="index.html">首页</a><a href="list1.html">销量总榜</a><a href="list2.html">年度热度榜</a><a href="list3.html">独立游戏榜</a><a href="forum.html" class="is-active" aria-current="page">玩家论坛</a><a href="about.html">关于我们</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" type="button" aria-label="打开站内搜索" aria-expanded="false" aria-controls="searchOverlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button>
+        <span class="auth-slot" id="authSlot">
+          <a class="btn btn-ghost btn-sm" href="login.html">登录</a>
+          <a class="btn btn-primary btn-sm" href="register.html">注册</a>
+        </span>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hub-hero">
+      <div class="container hub-hero-inner">
+        <div>
+          <span class="hub-tag">PLAYER HUB · 玩家广场</span>
+          <h1>把排行榜聊成<em>玩家自己的社区</em></h1>
+          <p>四个频道、一个广场。聊新作、求攻略、追版本、找队友——这里不排名次，只记录真实的游玩体验。</p>
+        </div>
+        <div class="hub-stats">
+          <div><b id="statThreads">0</b><span>主题</span></div>
+          <div><b id="statReplies">0</b><span>回复</span></div>
+          <div><b id="statChannels">4</b><span>频道</span></div>
+          <div><b>MySQL</b><span>服务端存储</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-wrap">
+      <div class="container hub-grid">
+        <aside class="hub-side">
+          <div class="hub-card">
+            <h2>频道</h2>
+            <div class="channel-list" id="channelList"></div>
+          </div>
+          <div class="hub-card">
+            <h2>社区规则</h2>
+            <ul class="hub-rules">
+              <li>友善讨论，不攻击他人</li>
+              <li>剧透请标注，攻略写清版本</li>
+              <li>禁止发布广告与违法内容</li>
+              <li>帖子写入服务器数据库</li>
+            </ul>
+          </div>
+          <div class="hub-card">
+            <h2>当前身份</h2>
+            <p class="hub-rules" id="hubIdentity">未登录 · 可直接发帖</p>
+            <p class="hub-rules" style="margin-top:10px;">
+              <a href="login.html" style="color:var(--cyan);">登录账号</a> ·
+              <a href="admin.html" style="color:var(--dim);">管理后台</a>
+            </p>
+          </div>
+        </aside>
+
+        <div class="hub-main">
+          <div class="hub-toolbar">
+            <div class="hub-tabs" id="hubTabs" role="tablist" aria-label="帖子排序">
+              <button type="button" class="is-active" data-sort="new" role="tab" aria-selected="true">最新</button>
+              <button type="button" data-sort="hot" role="tab" aria-selected="false">热门</button>
+              <button type="button" data-sort="pin" role="tab" aria-selected="false">精华</button>
+            </div>
+            <label class="hub-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              <input type="search" id="forumSearch" placeholder="搜索标题或内容" autocomplete="off" aria-label="搜索帖子">
+            </label>
+            <button class="btn btn-primary btn-sm" type="button" id="composeToggle" aria-expanded="false" aria-controls="composer">＋ 发新帖</button>
+          </div>
+
+          <form class="composer" id="composer" hidden novalidate>
+            <div class="composer-head">
+              <h2>发布新主题</h2>
+              <span class="composer-tip">发帖即代表同意社区规则</span>
+            </div>
+            <div class="composer-grid">
+              <div class="field">
+                <label for="postAuthor">昵称 <span class="req">*</span></label>
+                <input type="text" id="postAuthor" name="author" maxlength="16" placeholder="2–16 个字符" autocomplete="nickname">
+                <p class="err" data-err-for="postAuthor"></p>
+              </div>
+              <div class="field">
+                <label for="postChannel">频道 <span class="req">*</span></label>
+                <select id="postChannel" name="channel">
+                  <option value="">请选择频道</option>
+                  <option value="chat">综合讨论</option>
+                  <option value="guide">攻略互助</option>
+                  <option value="news">版本情报</option>
+                  <option value="squad">联机招募</option>
+                </select>
+                <p class="err" data-err-for="postChannel"></p>
+              </div>
+              <div class="field">
+                <label for="postTitle">标题 <span class="req">*</span></label>
+                <input type="text" id="postTitle" name="title" maxlength="40" placeholder="4–40 个字符，说清楚你想聊什么">
+                <p class="err" data-err-for="postTitle"></p>
+              </div>
+              <div class="field">
+                <label for="postBody">内容 <span class="req">*</span></label>
+                <textarea id="postBody" name="body" rows="5" maxlength="500" placeholder="10–500 个字符，可以写版本、平台、遇到的关卡"></textarea>
+                <p class="err" data-err-for="postBody"></p>
+              </div>
+            </div>
+            <div class="composer-actions">
+              <button class="btn btn-primary" type="submit">发布主题</button>
+              <button class="btn btn-ghost" type="button" id="composeCancel">取消</button>
+              <span class="composer-tip" id="composerCount">0 / 500</span>
+            </div>
+          </form>
+
+          <div id="threadArea" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="GameAtlas 全球游戏排行 首页">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradD)"/>
+                <defs><linearGradient id="brandGradD" x1="9" y1="5" x2="19" y2="19">
+                  <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient></defs></svg>
+            </span>
+            <span class="brand-text"><strong>GAMEATLAS</strong><small>全球游戏排行</small></span>
+          </a>
+          <p>GameAtlas 是一个以公开数据为基础的全球游戏排行站点，玩家广场是它的社区延伸。</p>
+        </div>
+        <div class="footer-col">
+          <h4>浏览</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="list1.html">全球销量总榜</a></li>
+            <li><a href="list2.html">2024 年度热度榜</a></li>
+            <li><a href="list3.html">独立游戏榜</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>社区</h4>
+          <ul>
+            <li><a href="forum.html">玩家广场</a></li>
+            <li><a href="about.html#board">站内留言板</a></li>
+            <li><a href="login.html">登录账号</a></li>
+            <li><a href="admin.html">管理后台</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>数据说明</h4>
+          <p class="footer-note">论坛与留言数据保存在服务器 MySQL 数据库，仅用于课程演示。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GameAtlas · 全球游戏排行 · 课程设计作品</span>
+        <span>游戏名称与商标归各自权利人所有 · <a href="about.html#method">榜单方法</a> · <a href="forum.html">玩家广场</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="站内搜索">
+      <form class="search-bar" role="search" onsubmit="return false;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px;">搜索游戏</label>
+        <input type="search" id="searchInput" placeholder="搜索游戏、厂商或类型，例如 Minecraft" autocomplete="off">
+        <button type="button" class="search-close" data-search-close>ESC</button>
+      </form>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/forum.js"></script>
+</body>
+</html>

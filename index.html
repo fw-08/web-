@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全球游戏排行 · 销量、热度与独立游戏三榜 · GameAtlas 全球游戏排行</title>
+  <meta name="description" content="GameAtlas 全球游戏排行：以公开数据整理全球游戏销量总榜、2024 年度热度榜与独立游戏榜，收录 32 款作品，提供游戏海报、评分与玩家短评。">
+  <meta name="author" content="Web 程序设计课程设计">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand " href="index.html" aria-label="GameAtlas 全球游戏排行 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradA)"/>
+            <defs><linearGradient id="brandGradA" x1="9" y1="5" x2="19" y2="19">
+              <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient></defs></svg>
+        </span>
+        <span class="brand-text"><strong>GAMEATLAS</strong><small>全球游戏排行</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a href="index.html" class="is-active" aria-current="page">首页</a><a href="list1.html">销量总榜</a><a href="list2.html">年度热度榜</a><a href="list3.html">独立游戏榜</a><a href="forum.html">玩家论坛</a><a href="about.html">关于我们</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" type="button" aria-label="打开站内搜索" aria-expanded="false" aria-controls="searchOverlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button>
+        <span class="auth-slot" id="authSlot">
+          <a class="btn btn-ghost btn-sm" href="login.html">登录</a>
+          <a class="btn btn-primary btn-sm" href="register.html">注册</a>
+        </span>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="本周焦点游戏">
+      <div class="hero-slides">
+        <div class="hero-slide is-active" role="group" aria-roledescription="幻灯片" aria-label="第 1 张：Minecraft">
+          <img src="img/posters/mc-hero.jpg" alt="Minecraft 主题氛围图">
+        </div><div class="hero-slide" role="group" aria-roledescription="幻灯片" aria-label="第 2 张：黑神话：悟空">
+          <img src="img/posters/wukong-hero.jpg" alt="黑神话：悟空 主题氛围图">
+        </div><div class="hero-slide" role="group" aria-roledescription="幻灯片" aria-label="第 3 张：GTA V">
+          <img src="img/posters/gta5-hero.jpg" alt="GTA V 主题氛围图">
+        </div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy" id="heroCopy">
+          <p class="hero-kicker"><span class="pulse"></span><span id="heroKicker">全球销量总榜 · NO.1</span></p>
+          <h1 class="hero-title"><span id="heroTitle">Minecraft</span><span class="hero-title-cn" id="heroCn">我的世界 · 3.0 亿份 · 2011</span></h1>
+          <p class="hero-desc" id="heroDesc">一款由方块构成的沙盒世界。它没有主线，却用生存、建造与联机，让三代玩家在同一套规则里创造各自的故事。</p>
+          <div class="hero-meta" id="heroMeta"><span class="chip ">沙盒建造</span><span class="chip ">销量冠军</span><span class="chip ">跨平台联机</span></div>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" id="heroLink" href="detail1.html">查看冠军档案 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="list1.html">浏览完整榜单</a>
+          </div>
+          <div class="hero-facts" id="heroFacts"><div class="hero-fact"><b>93</b><span>媒体均分</span></div><div class="hero-fact"><b>3.0 亿</b><span>累计销量</span></div><div class="hero-fact"><b>2011</b><span>首次发售</span></div></div>
+        </div>
+
+        <aside class="hero-aside" aria-label="销量榜前三名">
+          <div class="hero-aside-head">
+            <h2>销量榜 · TOP 3</h2>
+            <span class="live">实时数据</span>
+          </div>
+          <a class="mini-rank" href="detail1.html">
+          <img src="img/posters/mc-cover.jpg" alt="我的世界 封面" loading="lazy">
+          <span class="mr-body"><strong>我的世界</strong><span>销量 NO.1 · 2011</span></span>
+          <span class="mr-value">3.0 亿份</span>
+        </a><a class="mini-rank" href="detail2.html">
+          <img src="img/posters/gta5-cover.jpg" alt="侠盗猎车手 V 封面" loading="lazy">
+          <span class="mr-body"><strong>侠盗猎车手 V</strong><span>销量 NO.2 · 2013</span></span>
+          <span class="mr-value">2.15 亿份</span>
+        </a><a class="mini-rank" href="detail3.html">
+          <img src="img/posters/wii-cover.jpg" alt="Wii 运动 封面" loading="lazy">
+          <span class="mr-body"><strong>Wii 运动</strong><span>销量 NO.3 · 2006</span></span>
+          <span class="mr-value">8290 万份</span>
+        </a>
+          <p class="hero-aside-note">数据整理自发行商财报与公开报道，更新于 2026-03-10。</p>
+        </aside>
+      </div>
+
+      <div class="hero-controls">
+        <div class="container">
+          <div class="hero-dots" role="tablist" aria-label="焦点游戏切换">
+            <button class="hero-dot is-active" type="button" role="tab" aria-selected="true" aria-label="查看第 1 张：Minecraft"><i></i><span>销量冠军</span></button><button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="查看第 2 张：黑神话：悟空"><i></i><span>热度冠军</span></button><button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="查看第 3 张：GTA V"><i></i><span>经典之作</span></button>
+          </div>
+          <div class="hero-arrows">
+            <button class="hero-arrow" id="heroPrev" type="button" aria-label="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button class="hero-arrow" id="heroNext" type="button" aria-label="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-label="站点数据概览">
+      <div class="container">
+        <div class="stats-band" data-reveal>
+          <div class="band-cell"><b><span data-count="32">32</span></b><span>收录游戏作品</span></div>
+          <div class="band-cell"><b><span data-count="8">8</span></b><span>覆盖游戏平台</span></div>
+          <div class="band-cell"><b><span data-count="9.1" data-decimals="1" data-suffix=" 亿">9.1 亿</span></b><span>TOP8 累计销量</span></div>
+          <div class="band-cell"><b><span data-count="100" data-suffix="%">100%</span></b><span>数据人工复核</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="charts">
+      <div class="container">
+        <div class="quick-head">
+          <div>
+            <p class="eyebrow">LIVE CHARTS</p>
+            <h2 class="section-title">三大榜单，一眼看懂</h2>
+            <p class="section-desc">销量代表历史积累，热度代表当下的注意力，口碑代表玩家愿不愿意留下好评。三张榜单放在一起，才能看清一款游戏真正的行业位置。</p>
+          </div>
+          <div class="tabs" data-tabs role="tablist" aria-label="榜单切换">
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="sales">销量总榜</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="heat">年度热度榜</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="indie">独立游戏榜</button>
+          </div>
+        </div>
+
+        <div class="panels" data-reveal>
+          <div class="panel is-active" data-panel="sales">
+            <div class="top-list">
+              <a class="top-item" href="detail1.html">
+            <span class="top-num">01</span>
+            <img src="img/posters/mc-cover.jpg" alt="我的世界 封面" loading="lazy">
+            <span class="top-name"><strong>我的世界</strong><span>Mojang Studios · 沙盒建造</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:93%"></i></span><em>93</em></span>
+            <span class="top-value">3.0 亿份<small>累计销量</small></span>
+          </a><a class="top-item" href="detail2.html">
+            <span class="top-num">02</span>
+            <img src="img/posters/gta5-cover.jpg" alt="侠盗猎车手 V 封面" loading="lazy">
+            <span class="top-name"><strong>侠盗猎车手 V</strong><span>Rockstar North · 开放世界动作</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:97%"></i></span><em>97</em></span>
+            <span class="top-value">2.15 亿份<small>累计销量</small></span>
+          </a><a class="top-item" href="detail3.html">
+            <span class="top-num">03</span>
+            <img src="img/posters/wii-cover.jpg" alt="Wii 运动 封面" loading="lazy">
+            <span class="top-name"><strong>Wii 运动</strong><span>Nintendo EAD · 体感运动</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:76%"></i></span><em>76</em></span>
+            <span class="top-value">8290 万份<small>累计销量</small></span>
+          </a><a class="top-item" href="detail4.html">
+            <span class="top-num">04</span>
+            <img src="img/posters/pubg-cover.jpg" alt="绝地求生 封面" loading="lazy">
+            <span class="top-name"><strong>绝地求生</strong><span>Krafton · 战术竞技</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:86%"></i></span><em>86</em></span>
+            <span class="top-value">7500 万份<small>累计销量</small></span>
+          </a><a class="top-item" href="detail5.html">
+            <span class="top-num">05</span>
+            <img src="img/posters/rdr2-cover.jpg" alt="荒野大镖客：救赎 2 封面" loading="lazy">
+            <span class="top-name"><strong>荒野大镖客：救赎 2</strong><span>Rockstar Studios · 西部开放世界</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:97%"></i></span><em>97</em></span>
+            <span class="top-value">6700 万份<small>累计销量</small></span>
+          </a>
+            </div>
+            <p style="margin-top:18px;"><a class="link-arrow" href="list1.html">查看完整销量总榜 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+          </div>
+          <div class="panel" data-panel="heat">
+            <div class="top-list">
+              <a class="top-item" href="detail9.html">
+            <span class="top-num">01</span>
+            <img src="img/posters/wukong-cover.jpg" alt="黑神话：悟空 封面" loading="lazy">
+            <span class="top-name"><strong>黑神话：悟空</strong><span>游戏科学 · 动作角色扮演</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:81%"></i></span><em>81</em></span>
+            <span class="top-value">241.6 万<small>Steam 同时在线峰值</small></span>
+          </a><a class="top-item" href="detail10.html">
+            <span class="top-num">02</span>
+            <img src="img/posters/palworld-cover.jpg" alt="幻兽帕鲁 封面" loading="lazy">
+            <span class="top-name"><strong>幻兽帕鲁</strong><span>Pocketpair · 生存建造</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:71%"></i></span><em>71</em></span>
+            <span class="top-value">210.1 万<small>Steam 同时在线峰值</small></span>
+          </a><a class="top-item" href="detail11.html">
+            <span class="top-num">03</span>
+            <img src="img/posters/poe2-cover.jpg" alt="流放之路 2 封面" loading="lazy">
+            <span class="top-name"><strong>流放之路 2</strong><span>Grinding Gear Games · 动作 RPG</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:88%"></i></span><em>88</em></span>
+            <span class="top-value">57.8 万<small>Steam 同时在线峰值</small></span>
+          </a><a class="top-item" href="detail12.html">
+            <span class="top-num">04</span>
+            <img src="img/posters/rivals-cover.jpg" alt="漫威争锋 封面" loading="lazy">
+            <span class="top-name"><strong>漫威争锋</strong><span>网易游戏 · 英雄射击</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:78%"></i></span><em>78</em></span>
+            <span class="top-value">48.1 万<small>Steam 同时在线峰值</small></span>
+          </a><a class="top-item" href="detail13.html">
+            <span class="top-num">05</span>
+            <img src="img/posters/helldiver-cover.jpg" alt="地狱潜者 2 封面" loading="lazy">
+            <span class="top-name"><strong>地狱潜者 2</strong><span>Arrowhead Game Studios · 合作射击</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:82%"></i></span><em>82</em></span>
+            <span class="top-value">45.8 万<small>Steam 同时在线峰值</small></span>
+          </a>
+            </div>
+            <p style="margin-top:18px;"><a class="link-arrow" href="list2.html">查看完整年度热度榜 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+          </div>
+          <div class="panel" data-panel="indie">
+            <div class="top-list">
+              <a class="top-item" href="detail18.html">
+            <span class="top-num">01</span>
+            <img src="img/posters/stardew-cover.jpg" alt="星露谷物语 海报" loading="lazy">
+            <span class="top-name"><strong>星露谷物语</strong><span>ConcernedApe · 农场模拟</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:89%"></i></span><em>89</em></span>
+            <span class="top-value">98%<small>Steam 好评率</small></span>
+          </a><a class="top-item" href="detail24.html">
+            <span class="top-num">02</span>
+            <img src="img/posters/hades-cover.jpg" alt="哈迪斯 海报" loading="lazy">
+            <span class="top-name"><strong>哈迪斯</strong><span>Supergiant Games · Roguelike 动作</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:93%"></i></span><em>93</em></span>
+            <span class="top-value">98%<small>Steam 好评率</small></span>
+          </a><a class="top-item" href="detail7.html">
+            <span class="top-num">03</span>
+            <img src="img/posters/terraria-cover.jpg" alt="泰拉瑞亚 海报" loading="lazy">
+            <span class="top-name"><strong>泰拉瑞亚</strong><span>Re-Logic · 2D 沙盒</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:83%"></i></span><em>83</em></span>
+            <span class="top-value">97%<small>Steam 好评率</small></span>
+          </a><a class="top-item" href="detail31.html">
+            <span class="top-num">04</span>
+            <img src="img/posters/vampire-cover.jpg" alt="吸血鬼幸存者 海报" loading="lazy">
+            <span class="top-name"><strong>吸血鬼幸存者</strong><span>poncle · 弹幕生存</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:87%"></i></span><em>87</em></span>
+            <span class="top-value">97%<small>Steam 好评率</small></span>
+          </a><a class="top-item" href="detail29.html">
+            <span class="top-num">05</span>
+            <img src="img/posters/dave-cover.jpg" alt="潜水员戴夫 海报" loading="lazy">
+            <span class="top-name"><strong>潜水员戴夫</strong><span>Mintrocket · 经营冒险</span></span>
+            <span class="top-score"><span class="score-bar"><i style="width:90%"></i></span><em>90</em></span>
+            <span class="top-value">96%<small>Steam 好评率</small></span>
+          </a>
+            </div>
+            <p style="margin-top:18px;"><a class="link-arrow" href="list3.html">查看完整独立游戏榜 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">EDITOR'S PICKS</p>
+            <h2 class="section-title">本周精选专题</h2>
+            <p class="section-desc">除了名次，我们更关心数字背后的原因。</p>
+          </div>
+          <a class="link-arrow" href="list1.html">全部榜单 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="cols-3">
+          <article class="card feature-card" data-reveal>
+          <a class="thumb" href="detail1.html">
+            <img src="img/shots/mc-1.jpg" alt="冠军档案：Minecraft 为什么能卖出 3 亿份 配图" loading="lazy">
+            <span class="chip chip--accent">榜单深读</span>
+          </a>
+          <div class="body">
+            <h3><a href="detail1.html">冠军档案：Minecraft 为什么能卖出 3 亿份</a></h3>
+            <p>从随机生成的地图到跨平台联机，拆解一款沙盒游戏长期增长的四个关键节点。</p>
+            <a class="link-arrow" href="detail1.html">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article><article class="card feature-card" data-reveal>
+          <a class="thumb" href="detail9.html">
+            <img src="img/shots/wukong-1.jpg" alt="《黑神话：悟空》与国产 3A 的下一个十年 配图" loading="lazy">
+            <span class="chip chip--accent">国产 3A</span>
+          </a>
+          <div class="body">
+            <h3><a href="detail9.html">《黑神话：悟空》与国产 3A 的下一个十年</a></h3>
+            <p>241.6 万 Steam 峰值的背后，是中国团队第一次把东方神话做成全球商品。</p>
+            <a class="link-arrow" href="detail9.html">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article><article class="card feature-card" data-reveal>
+          <a class="thumb" href="list2.html">
+            <img src="img/shots/helldiver-1.jpg" alt="从热度榜看 2024：多人合作为何回归 配图" loading="lazy">
+            <span class="chip chip--accent">年度复盘</span>
+          </a>
+          <div class="body">
+            <h3><a href="list2.html">从热度榜看 2024：多人合作为何回归</a></h3>
+            <p>把八款新作的在线曲线摆在一起，我们看到了合作玩法与长线运营的胜利。</p>
+            <a class="link-arrow" href="list2.html">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">NEWSROOM</p>
+            <h2 class="section-title">最新动态</h2>
+            <p class="section-desc">榜单更新、数据观察与编辑部的碎碎念。</p>
+          </div>
+          <a class="link-arrow" href="about.html">关于编辑部 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="cols-3">
+          <article class="card feature-card" data-reveal>
+          <a class="thumb" href="detail9.html">
+            <img src="img/shots/wukong-1.jpg" alt="《黑神话：悟空》全球销量突破 2000 万份 配图" loading="lazy">
+            <span class="chip chip--accent">榜单快讯</span>
+          </a>
+          <div class="body">
+            <p class="news-meta"><span>2026-01-08</span><span>·</span><span>GameAtlas 编辑部</span></p>
+            <h3><a href="detail9.html">《黑神话：悟空》全球销量突破 2000 万份</a></h3>
+            <p>游戏科学确认作品累计销量迈过新台阶，并公布了后续内容更新计划。</p>
+            <a class="link-arrow" href="detail9.html">查看详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article><article class="card feature-card" data-reveal>
+          <a class="thumb" href="list2.html">
+            <img src="img/shots/bg3-1.jpg" alt="2024 年度热度榜复盘：合作类游戏占比创新高 配图" loading="lazy">
+            <span class="chip chip--accent">数据观察</span>
+          </a>
+          <div class="body">
+            <p class="news-meta"><span>2026-01-03</span><span>·</span><span>GameAtlas 编辑部</span></p>
+            <h3><a href="list2.html">2024 年度热度榜复盘：合作类游戏占比创新高</a></h3>
+            <p>从峰值在线到留存曲线，多人合作与生存建造类作品在 2024 年集体走强。</p>
+            <a class="link-arrow" href="list2.html">查看详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article><article class="card feature-card" data-reveal>
+          <a class="thumb" href="about.html#method">
+            <img src="img/shots/stardew-1.jpg" alt="榜单方法更新：新增口碑加权与平台覆盖维度 配图" loading="lazy">
+            <span class="chip chip--accent">方法说明</span>
+          </a>
+          <div class="body">
+            <p class="news-meta"><span>2025-12-21</span><span>·</span><span>GameAtlas 编辑部</span></p>
+            <h3><a href="about.html#method">榜单方法更新：新增口碑加权与平台覆盖维度</a></h3>
+            <p>为了让排名更贴近真实影响力，我们在销量与热度之外引入了口碑加权。</p>
+            <a class="link-arrow" href="about.html#method">查看详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <p class="eyebrow">JOIN GAMEATLAS</p>
+            <h2>注册账号，让榜单记住你的口味</h2>
+            <p>登录后可以发表游戏短评、在留言板留下建议。账号、短评与留言保存在 MySQL 数据库，换设备登录也能看到。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="register.html">免费注册</a>
+            <a class="btn btn-ghost btn-lg" href="login.html">已有账号，去登录</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand " href="index.html" aria-label="GameAtlas 全球游戏排行 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradB)"/>
+            <defs><linearGradient id="brandGradB" x1="9" y1="5" x2="19" y2="19">
+              <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient></defs></svg>
+        </span>
+        <span class="brand-text"><strong>GAMEATLAS</strong><small>全球游戏排行</small></span>
+      </a>
+          <p>GameAtlas 是一个以公开数据为基础的全球游戏排行站点。我们把销量、热度与口碑放在同一张表里，帮助玩家快速了解一款作品在行业中的位置。</p>
+          <div class="footer-social">
+            <a href="about.html#board" aria-label="站内留言板" title="站内留言板">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            </a>
+            <a href="about.html" aria-label="关于本站" title="关于本站">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 10.5V17"/><circle cx="12" cy="7.4" r="0.9" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="about.html#faq" aria-label="常见问题" title="常见问题">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 3 6.2"/><path d="M4 20v-5h5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>浏览</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="list1.html">全球销量总榜</a></li>
+            <li><a href="list2.html">2024 年度热度榜</a></li>
+            <li><a href="list3.html">独立游戏榜</a></li>
+            <li><a href="forum.html">玩家论坛</a></li><li><a href="about.html">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>冠军档案</h4>
+          <ul>
+            <li><a href="detail1.html">Minecraft · 我的世界</a></li>
+            <li><a href="detail2.html">侠盗猎车手 V</a></li>
+            <li><a href="detail9.html">黑神话：悟空</a></li>
+            <li><a href="detail10.html">幻兽帕鲁</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>数据说明</h4>
+          <p class="footer-note">销量数据整理自发行商财报与公开报道；在线人数取自 SteamDB 公开记录；媒体均分参考 Metacritic。</p>
+          <p class="footer-note">本站为 Web 程序设计课程设计作品，仅用于学习与交流。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GameAtlas · 全球游戏排行 · 课程设计作品</span>
+        <span>游戏名称与商标归各自权利人所有 · <a href="about.html#method">榜单方法</a> · <a href="about.html#board">联系我们</a> · <a href="forum.html">玩家论坛</a> · <a href="admin.html">管理后台</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="站内搜索">
+      <form class="search-bar" role="search" onsubmit="return false;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px;">搜索游戏</label>
+        <input type="search" id="searchInput" placeholder="搜索游戏、厂商或类型，例如 Minecraft" autocomplete="off">
+        <button type="button" class="search-close" data-search-close>ESC</button>
+      </form>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="图片查看器">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+    <figure>
+      <img id="lightboxImg" src="img/posters/mc-cover.jpg" alt="游戏画面预览">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="返回顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/rankings.js?v=1"></script>
+</body>
+</html>

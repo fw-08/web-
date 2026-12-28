@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 · GameAtlas 全球游戏排行</title>
+  <meta name="description" content="GameAtlas 注册页面：账号创建后写入 Node.js + MySQL 服务端，密码加密保存。">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="auth-page" id="main">
+    <section class="auth-visual">
+      <img src="img/posters/wukong-hero.jpg" alt="">
+      <a class="brand " href="index.html" aria-label="GameAtlas 全球游戏排行 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradA)"/>
+            <defs><linearGradient id="brandGradA" x1="9" y1="5" x2="19" y2="19">
+              <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient></defs></svg>
+        </span>
+        <span class="brand-text"><strong>GAMEATLAS</strong><small>全球游戏排行</small></span>
+      </a>
+      <div class="auth-quote">
+        <p class="eyebrow">GAMEATLAS MEMBER</p>
+        <h2>注册一个账号，<br>让榜单记住你的口味。</h2>
+        <p>注册过程包含邮箱格式、用户名长度、密码强度与二次确认共四重校验，所有逻辑用原生 JavaScript 实现，不依赖任何第三方库。</p>
+        <ul class="auth-perks"><li>短评与留言写入 MySQL，全站可见</li><li>登录会话由服务端 Cookie 维持</li><li>演示账号一键体验</li></ul>
+      </div>
+      <p class="footer-note" style="color:rgba(255,255,255,.4);">© 2026 GameAtlas · Web 程序设计课程设计作品</p>
+    </section>
+
+    <section class="auth-main">
+      <a class="auth-toplink" href="index.html">← 返回首页</a>
+      <div class="auth-card">
+        <p class="eyebrow">CREATE ACCOUNT</p>
+        <h1>创建 GameAtlas 账号</h1>
+        <p>填写下面的信息即可完成注册，注册成功后会自动登录。</p>
+        <form class="auth-form" id="registerForm" novalidate>
+            <div class="field">
+              <label for="regName">用户名 <span class="req">*</span></label>
+              <input type="text" id="regName" name="username" maxlength="12" placeholder="2-12 个字符，支持中文" autocomplete="nickname" aria-describedby="errRegName">
+              <span class="err" id="errRegName"></span>
+            </div>
+            <div class="field">
+              <label for="regEmail">邮箱 <span class="req">*</span></label>
+              <input type="email" id="regEmail" name="email" placeholder="name@example.com" autocomplete="email" aria-describedby="errRegEmail">
+              <span class="err" id="errRegEmail"></span>
+            </div>
+            <div class="field">
+              <label for="regPassword">密码 <span class="req">*</span></label>
+              <div class="pw-wrap">
+                <input type="password" id="regPassword" name="password" placeholder="至少 8 位，建议字母与数字混合" autocomplete="new-password" aria-describedby="errRegPassword">
+                <button type="button" class="pw-toggle" data-pw-toggle="regPassword">显示</button>
+              </div>
+              <div class="pw-meter" id="pwMeter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span class="err" id="errRegPassword"></span>
+            </div>
+            <div class="field">
+              <label for="regPassword2">确认密码 <span class="req">*</span></label>
+              <div class="pw-wrap">
+                <input type="password" id="regPassword2" name="password2" placeholder="再次输入密码" autocomplete="new-password" aria-describedby="errRegPassword2">
+                <button type="button" class="pw-toggle" data-pw-toggle="regPassword2">显示</button>
+              </div>
+              <span class="err" id="errRegPassword2"></span>
+            </div>
+            <div class="field">
+              <div class="check-row">
+                <input type="checkbox" id="agreeTerms" name="agree" aria-describedby="errTerms">
+                <label for="agreeTerms">我已阅读并同意 <a href="about.html">用户协议</a> 与隐私说明</label>
+              </div>
+              <span class="err" id="errTerms"></span>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="registerSubmit">创建账号</button>
+          </form>
+          <p class="auth-alt">已经注册？<a href="login.html">直接登录</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

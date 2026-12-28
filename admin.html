@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GameAtlas 管理后台：内容治理、论坛管理、留言与短评审核、站内公告发布。">
+  <title>管理后台 · GameAtlas</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/community.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="admin-body">
+  <section class="admin-gate" id="adminGate">
+    <div class="gate-card">
+      <a class="brand" href="index.html" aria-label="返回 GameAtlas 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradG)"/>
+            <defs><linearGradient id="brandGradG" x1="9" y1="5" x2="19" y2="19">
+              <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient></defs></svg>
+        </span>
+        <span class="brand-text"><strong>GAMEATLAS</strong><small>管理后台</small></span>
+      </a>
+      <h1>站点管理后台</h1>
+      <p>内容治理 · 论坛管理 · 公告发布</p>
+      <form id="gateForm" novalidate>
+        <div class="field">
+          <label for="adminUser">管理员账号</label>
+          <input type="text" id="adminUser" autocomplete="username" placeholder="请输入账号">
+        </div>
+        <div class="field">
+          <label for="adminPass">密码</label>
+          <input type="password" id="adminPass" autocomplete="current-password" placeholder="请输入密码">
+          <p class="err" id="gateErr"></p>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">进入后台</button>
+      </form>
+      <p class="gate-hint">演示账号：<b>admin</b>　密码：<b>atlas2026</b><br>
+        数据来自 Node.js + MySQL 服务端，登录会话使用 HttpOnly Cookie · <a href="index.html" style="color:var(--cyan);">返回首页</a></p>
+    </div>
+  </section>
+
+  <div class="admin-shell" id="adminShell" hidden>
+    <aside class="admin-side">
+      <a class="brand" href="index.html" aria-label="返回 GameAtlas 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradH)"/>
+            <defs><linearGradient id="brandGradH" x1="9" y1="5" x2="19" y2="19">
+              <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient></defs></svg>
+        </span>
+        <span class="brand-text"><strong>GAMEATLAS</strong><small>管理后台</small></span>
+      </a>
+      <nav class="admin-nav" id="adminNav" aria-label="后台导航">
+        <button type="button" class="is-active" data-section="overview">数据概览</button>
+        <button type="button" data-section="rankings">榜单管理</button>
+        <button type="button" data-section="copy">游戏文案</button>
+        <button type="button" data-section="forum">论坛管理<span class="count" id="countForum">0</span></button>
+        <button type="button" data-section="comments">游戏短评<span class="count" id="countComments">0</span></button>
+        <button type="button" data-section="board">留言板<span class="count" id="countBoard">0</span></button>
+        <button type="button" data-section="users">注册用户<span class="count" id="countUsers">0</span></button>
+        <button type="button" data-section="announce">站内公告</button>
+        <button type="button" data-section="data">数据工具</button>
+      </nav>
+      <div class="admin-side-foot">
+        <a href="forum.html">查看玩家广场 →</a>
+        <a href="index.html">返回站点首页 →</a>
+        <button type="button" class="mini-btn" id="adminLogout" style="justify-self:start;">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="adminTitle">数据概览</h1>
+          <p id="adminSub">站点内容与社区数据一览</p>
+        </div>
+        <div class="admin-actions">
+          <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">预览站点</a>
+          <button class="btn btn-primary btn-sm" type="button" id="adminRefresh">刷新数据</button>
+        </div>
+      </div>
+
+      <section class="admin-section is-active" data-panel="overview">
+        <div class="stat-grid">
+          <div class="stat-card"><span>收录游戏</span><b id="statGames">0</b><small>个榜单合计</small></div>
+          <div class="stat-card"><span>论坛主题</span><b id="statThreads">0</b><small>条玩家发帖</small></div>
+          <div class="stat-card"><span>论坛回复</span><b id="statReplies">0</b><small>条互动</small></div>
+          <div class="stat-card"><span>游戏短评</span><b id="statComments">0</b><small>条待治理内容</small></div>
+          <div class="stat-card"><span>留言板</span><b id="statBoard">0</b><small>条站内留言</small></div>
+          <div class="stat-card"><span>注册用户</span><b id="statUsers">0</b><small>个本地账号</small></div>
+        </div>
+        <div class="admin-panel">
+          <h2>最近动态</h2>
+          <p>按时间汇总论坛、短评与留言的最新内容。</p>
+          <div class="announce-list" id="recentList"></div>
+        </div>
+        <div class="admin-panel">
+          <h2>数据库状态</h2>
+          <p>以下统计直接来自 MySQL，页面刷新后依然保留。</p>
+          <div id="storageInfo" class="announce-list"></div>
+        </div>
+      </section>
+
+      <section class="admin-section" data-panel="rankings">
+        <div class="admin-panel">
+          <h2>榜单管理</h2>
+          <p>调整名次、榜单数值、评分与游戏信息，保存后前台榜单页与首页预览会读取最新数据。</p>
+          <div class="hub-tabs" id="rankListTabs" style="margin-bottom:14px;">
+            <button type="button" class="is-active" data-rank-list="sales">销量总榜</button>
+            <button type="button" data-rank-list="heat">年度热度榜</button>
+            <button type="button" data-rank-list="indie">独立游戏榜</button>
+          </div>
+          <div id="rankingAdminTable"></div>
+          <div class="rank-add">
+            <div class="field">
+              <label for="rankAddGame">加入榜单</label>
+              <select id="rankAddGame"></select>
+            </div>
+            <div class="field">
+              <label for="rankAddValue">榜单数值</label>
+              <input type="text" id="rankAddValue" maxlength="40" placeholder="例如 1200 万份">
+            </div>
+            <div class="field">
+              <label for="rankAddMetric">数值指标</label>
+              <input type="text" id="rankAddMetric" maxlength="20" placeholder="累计销量">
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" id="rankAddBtn">加入榜单</button>
+          </div>
+        </div>
+
+        <div class="admin-panel" id="rankEditor" hidden>
+          <h2>编辑 <span id="rankEditName" style="color:var(--cyan);"></span></h2>
+          <p>修改后会同时更新 games 与 rankings 两张表。</p>
+          <div class="rank-editor-grid">
+            <div class="field"><label for="rankEditGameName">游戏名称</label><input type="text" id="rankEditGameName" maxlength="60"></div>
+            <div class="field"><label for="rankEditDev">厂商</label><input type="text" id="rankEditDev" maxlength="80"></div>
+            <div class="field"><label for="rankEditGenre">类型</label><input type="text" id="rankEditGenre" maxlength="40"></div>
+            <div class="field"><label for="rankEditScore">媒体评分（0-100）</label><input type="number" id="rankEditScore" min="0" max="100"></div>
+            <div class="field"><label for="rankEditValue">榜单数值</label><input type="text" id="rankEditValue" maxlength="40"></div>
+            <div class="field"><label for="rankEditMetric">数值指标</label><input type="text" id="rankEditMetric" maxlength="20"></div>
+            <div class="field" style="grid-column:1/-1;"><label for="rankEditCover">封面路径</label><input type="text" id="rankEditCover" maxlength="180"></div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="rankSaveBtn">保存修改</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="rankCancelBtn">取消</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section" data-panel="copy">
+        <div class="admin-panel">
+          <h2>游戏简介与核心特色</h2>
+          <p>富文本编辑，保存后详情页立即同步。仅保留安全标签，脚本与事件属性会被自动过滤。</p>
+          <div class="field" style="max-width:360px;">
+            <label for="copyGame">选择游戏</label>
+            <select id="copyGame"></select>
+          </div>
+
+          <h3 class="copy-sub">游戏简介</h3>
+          <div class="rte-toolbar" id="introToolbar">
+            <button type="button" data-cmd="bold" title="加粗"><b>B</b></button>
+            <button type="button" data-cmd="italic" title="斜体"><i>I</i></button>
+            <button type="button" data-cmd="underline" title="下划线"><u>U</u></button>
+            <button type="button" data-cmd="insertUnorderedList" title="无序列表">• 列表</button>
+            <button type="button" data-cmd="insertOrderedList" title="有序列表">1. 编号</button>
+            <button type="button" data-cmd="removeFormat" title="清除格式">清除格式</button>
+          </div>
+          <div class="rte" id="copyIntro" contenteditable="true" data-placeholder="输入游戏简介，可分段、加粗重点…"></div>
+
+          <h3 class="copy-sub">核心特色 <small>最多 8 条</small></h3>
+          <div id="copyFeatures"></div>
+          <button class="mini-btn" type="button" id="copyFeatureAdd">+ 添加一条特色</button>
+
+          <div class="admin-actions" style="margin-top:18px;">
+            <button class="btn btn-primary btn-sm" type="button" id="copySaveBtn">保存文案</button>
+            <span class="composer-tip" id="copyStatus"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section" data-panel="forum">
+        <div class="admin-panel">
+          <h2>论坛主题管理</h2>
+          <p>可以置顶、锁定或删除玩家主题；删除后不可恢复。</p>
+          <div id="forumTable"></div>
+        </div>
+      </section>
+
+      <section class="admin-section" data-panel="comments">
+        <div class="admin-panel">
+          <h2>游戏短评审核</h2>
+          <p>展示各详情页玩家提交的短评，可逐条删除违规内容。</p>
+          <div id="commentsTable"></div>
+        </div>
+      </section>
+
+      <section class="admin-section" data-panel="board">
+        <div class="admin-panel">
+          <h2>留言板管理</h2>
+          <p>关于页留言板的内容，可直接删除。</p>
+          <div id="boardTable"></div>
+        </div>
+      </section>
+
+      <section class="admin-section" data-panel="users">
+        <div class="admin-panel">
+          <h2>注册用户</h2>
+          <p>账号保存在 MySQL users 表中，密码使用 bcrypt 加密；删除后该账号无法再登录。</p>
+          <div id="usersTable"></div>
+        </div>
+      </section>
+
+      <section class="admin-section" data-panel="announce">
+        <div class="admin-panel">
+          <h2>发布站内公告</h2>
+          <p>公告会显示在全站页面顶部，读者可以手动关闭。</p>
+          <form class="announce-form" id="announceForm" novalidate>
+            <div class="announce-row">
+              <div class="field">
+                <label for="announceText">公告内容</label>
+                <input type="text" id="announceText" maxlength="80" placeholder="例如：本周新增独立游戏榜，欢迎查看">
+              </div>
+              <div class="field">
+                <label for="announceType">样式</label>
+                <select id="announceType">
+                  <option value="info">普通通知</option>
+                  <option value="success">正向消息</option>
+                  <option value="warn">重要提醒</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" type="submit">发布公告</button>
+            </div>
+            <p class="err" data-err-for="announceText"></p>
+          </form>
+          <div class="announce-list" id="announceList"></div>
+        </div>
+      </section>
+
+      <section class="admin-section" data-panel="data">
+        <div class="admin-panel">
+          <h2>数据导出</h2>
+          <p>从 MySQL 导出用户、论坛、短评、留言与公告为 JSON 文件，便于备份或课程演示。</p>
+          <div class="admin-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="exportJson">导出全部数据</button>
+          </div>
+        </div>
+        <div class="admin-panel">
+          <h2>清理数据</h2>
+          <p>删除数据库中的论坛、短评、留言与公告记录，账号与静态榜单数据会保留，操作不可恢复。</p>
+          <div class="admin-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="clearContent">清理社区内容</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js?v=3"></script>
+</body>
+</html>

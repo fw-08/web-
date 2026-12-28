@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · GameAtlas 全球游戏排行</title>
+  <meta name="description" content="GameAtlas 登录页面：账号校验由 Node.js + Express 服务端完成，会话保存在 MySQL。">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="auth-page" id="main">
+    <section class="auth-visual">
+      <img src="img/posters/wukong-hero.jpg" alt="">
+      <a class="brand " href="index.html" aria-label="GameAtlas 全球游戏排行 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.2 5.1 19.2 12 9.2 18.9Z" fill="url(#brandGradA)"/>
+            <defs><linearGradient id="brandGradA" x1="9" y1="5" x2="19" y2="19">
+              <stop stop-color="#3ce0ff"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient></defs></svg>
+        </span>
+        <span class="brand-text"><strong>GAMEATLAS</strong><small>全球游戏排行</small></span>
+      </a>
+      <div class="auth-quote">
+        <p class="eyebrow">GAMEATLAS MEMBER</p>
+        <h2>登录之后，<br>把喜欢的游戏留在自己的榜单里。</h2>
+        <p>GameAtlas 的账号系统由 Node.js + Express 提供接口，密码使用 bcrypt 加密后写入 MySQL，登录状态通过 HttpOnly Cookie 维持。</p>
+        <ul class="auth-perks"><li>短评与留言写入 MySQL，全站可见</li><li>登录会话由服务端 Cookie 维持</li><li>演示账号一键体验</li></ul>
+      </div>
+      <p class="footer-note" style="color:rgba(255,255,255,.4);">© 2026 GameAtlas · Web 程序设计课程设计作品</p>
+    </section>
+
+    <section class="auth-main">
+      <a class="auth-toplink" href="index.html">← 返回首页</a>
+      <div class="auth-card">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>登录 GameAtlas</h1>
+        <p>使用注册邮箱或用户名登录，继续浏览你的榜单。</p>
+        <form class="auth-form" id="loginForm" novalidate>
+            <div class="field">
+              <label for="loginAccount">邮箱 / 用户名 <span class="req">*</span></label>
+              <input type="text" id="loginAccount" name="account" placeholder="demo@gameatlas.cn" autocomplete="username" aria-describedby="errLoginAccount">
+              <span class="err" id="errLoginAccount"></span>
+            </div>
+            <div class="field">
+              <label for="loginPassword">密码 <span class="req">*</span></label>
+              <div class="pw-wrap">
+                <input type="password" id="loginPassword" name="password" placeholder="至少 6 位" autocomplete="current-password" aria-describedby="errLoginPassword">
+                <button type="button" class="pw-toggle" data-pw-toggle="loginPassword">显示</button>
+              </div>
+              <span class="err" id="errLoginPassword"></span>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="rememberMe" name="remember">
+              <label for="rememberMe">记住我（关闭浏览器后仍保持登录）</label>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="loginSubmit">登录</button>
+          </form>
+          <p class="auth-demo">演示账号：<b>demo@gameatlas.cn</b>　密码：<b>123456</b><br>账号保存在服务器 MySQL 中，密码已加密存储。</p>
+          <p class="auth-alt">还没有账号？<a href="register.html">立即注册</a> · <a href="about.html#board">忘记密码</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
